@@ -1,0 +1,54 @@
+CREATE TABLE IF NOT EXISTS users (
+  id VARCHAR(191) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  role VARCHAR(32) NOT NULL,
+  status VARCHAR(32) NOT NULL,
+  last_login VARCHAR(255) NOT NULL,
+  password_hash VARCHAR(255) NULL
+);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id VARCHAR(191) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS books (
+  id VARCHAR(191) PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  author VARCHAR(255) NOT NULL,
+  publication_date DATE NOT NULL,
+  publisher VARCHAR(255) NOT NULL,
+  number_of_pages INT NOT NULL,
+  category_id VARCHAR(191) NOT NULL,
+  cover_url MEDIUMTEXT NULL,
+  description TEXT NULL,
+  isbn VARCHAR(64) NULL,
+  content_data MEDIUMTEXT NULL,
+  content_name VARCHAR(255) NULL,
+  content_type VARCHAR(100) NULL,
+  CONSTRAINT fk_books_category
+    FOREIGN KEY (category_id) REFERENCES categories(id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS favorites (
+  user_id VARCHAR(191) NOT NULL,
+  book_id VARCHAR(191) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, book_id),
+  CONSTRAINT fk_favorites_user
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_favorites_book
+    FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS user_settings (
+  user_id VARCHAR(191) PRIMARY KEY,
+  email_notifications TINYINT(1) NOT NULL DEFAULT 1,
+  compact_mode TINYINT(1) NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_settings_user
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

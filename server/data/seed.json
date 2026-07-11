@@ -1,0 +1,80 @@
+{
+  "categories": [
+    {
+      "id": "cat-business",
+      "name": "Business"
+    },
+    {
+      "id": "cat-fiction",
+      "name": "Fiction"
+    },
+    {
+      "id": "cat-technology",
+      "name": "Technology"
+    }
+  ],
+  "users": [
+    {
+      "id": "user-admin-utama",
+      "name": "Admin Utama",
+      "email": "admin@azuralibrary.com",
+      "role": "admin",
+      "status": "active",
+      "lastLogin": "Baru saja"
+    },
+    {
+      "id": "user-staff-library",
+      "name": "Staf Perpustakaan",
+      "email": "staff@azuralibrary.com",
+      "role": "admin",
+      "status": "active",
+      "lastLogin": "2 jam lalu"
+    },
+    {
+      "id": "user-reguler",
+      "name": "Pengguna Reguler",
+      "email": "user@azuralibrary.com",
+      "role": "user",
+      "status": "active",
+      "lastLogin": "1 hari lalu"
+    }
+  ],
+  "books": [
+    {
+      "id": "book-psychology-money",
+      "title": "The Psychology of Money",
+      "author": "Morgan Housel",
+      "publicationDate": "2020-09-08",
+      "publisher": "Harriman House",
+      "numberOfPages": 256,
+      "categoryId": "cat-business",
+      "coverUrl": "",
+      "description": "",
+      "isbn": ""
+    },
+    {
+      "id": "book-clean-code",
+      "title": "Clean Code",
+      "author": "Robert C. Martin",
+      "publicationDate": "2008-08-01",
+      "publisher": "Prentice Hall",
+      "numberOfPages": 464,
+      "categoryId": "cat-technology",
+      "coverUrl": "",
+      "description": "",
+      "isbn": ""
+    },
+    {
+      "id": "book-alchemist",
+      "title": "The Alchemist",
+      "author": "Paulo Coelho",
+      "publicationDate": "1988-01-01",
+      "publisher": "HarperOne",
+      "numberOfPages": 208,
+      "categoryId": "cat-fiction",
+      "coverUrl": "",
+      "description": "",
+      "isbn": ""
+    }
+  ]
+}
